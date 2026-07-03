@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Farhan Kelana — Sr. Multimedia Designer</title>
+<meta name="description" content="Farhan Kelana (Gohan) — Sr Multimedia Designer. Motion, visual design, event production and digital creative work across 20+ brands." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0a0a0c;
+  --surface:#131316;
+  --surface2:#191a1e;
+  --border:rgba(255,255,255,.09);
+  --text:#f1f1f3;
+  --muted:#8c8c96;
+  --accent:#5700ef;
+  --accent2:#9b6bff;
+  --accent-glow:rgba(87,0,239,.38);
+  --white:#ffffff;
+  --font-display:'Sora',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --nav-h:72px;
+  --radius:18px;
+  --radius-sm:10px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --transition:.3s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
+}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit;}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:4px;}
+
+::-webkit-scrollbar{height:6px;width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px;}
+
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--accent2);margin-bottom:16px;
+}
+.section-eyebrow::before{content:'';width:22px;height:2px;background:var(--accent2);}
+h2.section-title{
+  font-family:var(--font-display);font-size:clamp(30px,4vw,50px);
+  font-weight:800;line-height:1.08;letter-spacing:-.02em;
+}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:var(--white);
+  padding:13px 26px;border-radius:99px;
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  transition:var(--transition);
+  box-shadow:0 0 28px var(--accent-glow);
+  white-space:nowrap;
+}
+.pill-btn:hover{transform:translateY(-2px);box-shadow:0 8px 36px var(--accent-glow);}
+.pill-btn.outline{background:transparent;border:1.5px solid var(--accent2);color:var(--white);box-shadow:none;}
+.pill-btn.outline:hover{background:rgba(155,107,255,.12);}
+.pill-btn.ghost{background:rgba(255,255,255,.08);color:var(--white);box-shadow:none;}
+.pill-btn.ghost:hover{background:rgba(255,255,255,.14);}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* ── NAV ───────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);
+  background:rgba(10,10,12,.82);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);transition:var(--transition);
+}
+.nav-inner{
+  max-width:1240px;margin:0 auto;padding:0 24px;height:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.nav-logo{font-family:var(--font-display);font-size:19px;font-weight:800;letter-spacing:-.01em;}
+.nav-logo span{color:var(--accent2);}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links>li>a{
+  font-size:14px;font-weight:500;color:var(--muted);
+  padding:9px 14px;border-radius:var(--radius-sm);transition:var(--transition);
+  display:flex;align-items:center;gap:5px;
+}
+.nav-links>li>a:hover{color:var(--white);background:rgba(255,255,255,.06);}
+.nav-dropdown{position:relative;}
+.nav-dropdown>a svg{transition:transform .25s;}
+.nav-dropdown:hover>a svg{transform:rotate(180deg);}
+.dropdown-menu{
+  position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:8px;min-width:300px;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;box-shadow:0 24px 50px rgba(0,0,0,.55);
+}
+.nav-dropdown:hover .dropdown-menu{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0);}
+.dropdown-menu a{
+  display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);
+  padding:10px 12px;border-radius:var(--radius-sm);transition:var(--transition);
+}
+.dropdown-menu a:hover{background:rgba(87,0,239,.13);color:var(--white);}
+.dropdown-menu .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:var(--radius-sm);}
+.hamburger span{display:block;width:21px;height:2px;background:var(--text);border-radius:2px;transition:var(--transition);}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:199;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:14px 24px 26px;flex-direction:column;gap:2px;
+  max-height:calc(100vh - var(--nav-h));overflow-y:auto;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-size:15px;padding:11px 0;border-bottom:1px solid var(--border);color:var(--muted);}
+.mobile-nav a:hover{color:var(--white);}
+.mobile-nav .m-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin-top:14px;padding:6px 0 2px;}
+
+/* ── HERO ──────────────────────────────────────────── */
+#hero{padding:calc(var(--nav-h) + 28px) 0 0;position:relative;z-index:1;}
+.hero-card{
+  position:relative;border-radius:28px;overflow:hidden;
+  background:#0c0c10;border:1px solid var(--border);
+  box-shadow:0 50px 90px -30px rgba(87,0,239,.3);
+  min-height:640px;
+}
+
+/* -- animated gradient backdrop, clipped to the card -- */
+.hero-bg-anim{position:absolute;inset:0;z-index:0;pointer-events:none;}
+.hero-bg-anim .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform;}
+.blob-a{width:480px;height:480px;left:-12%;top:-18%;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);animation:driftA 22s ease-in-out infinite alternate;}
+.blob-b{width:420px;height:420px;right:-10%;top:-4%;background:radial-gradient(circle,var(--accent2) 0%,transparent 70%);opacity:.35;animation:driftB 26s ease-in-out infinite alternate;}
+.blob-c{width:380px;height:380px;left:30%;bottom:-22%;background:radial-gradient(circle,#2d0b8a 0%,transparent 72%);opacity:.55;animation:driftC 30s ease-in-out infinite alternate;}
+@keyframes driftA{0%{transform:translate(0,0) scale(1);}100%{transform:translate(50px,30px) scale(1.15);}}
+@keyframes driftB{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-40px,25px) scale(.9);}}
+@keyframes driftC{0%{transform:translate(0,0) scale(1);}100%{transform:translate(25px,-30px) scale(1.1);}}
+.hero-grid-overlay{
+  position:absolute;inset:0;background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 0%,transparent 75%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 0%,transparent 75%);
+}
+
+/* -- padded content layer (headline + 2-col body), sits above bg, below portrait -- */
+.hero-card-pad{position:relative;z-index:1;padding:clamp(32px,5vw,64px) clamp(24px,5vw,52px) clamp(28px,5vw,48px);}
+
+h1.hero-name-full{
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;line-height:.98;
+  font-size:clamp(40px,7.4vw,108px);
+  margin-bottom:clamp(80px,16vw,220px); /* reserves visual space the portrait will overlap into */
+}
+h1.hero-name-full .accent{color:var(--accent2);}
+
+.hero-columns{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;}
+.hero-col-left{max-width:420px;}
+.hero-col-right{max-width:340px;justify-self:end;text-align:left;}
+
+.hero-desc{font-size:14.5px;line-height:1.7;color:rgba(241,241,243,.7);margin-bottom:6px;}
+
+.timeline{margin-top:22px;display:flex;flex-direction:column;}
+.timeline-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+.timeline-item:first-child{padding-top:0;}
+.timeline-item:last-child{border:none;padding-bottom:0;}
+.timeline-dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);flex-shrink:0;margin-top:6px;box-shadow:0 0 10px var(--accent-glow);}
+.timeline-company{font-family:var(--font-display);font-size:13.5px;font-weight:700;}
+.timeline-role{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.timeline-detail{font-size:11.5px;color:rgba(241,241,243,.5);margin-top:4px;line-height:1.5;}
+
+.hero-alias{font-family:var(--font-display);font-size:clamp(16px,2vw,22px);font-weight:400;color:var(--muted);margin-bottom:20px;}
+.hero-alias span{font-style:italic;color:var(--accent2);}
+
+.hero-tools{margin-bottom:24px;}
+.hero-tools-label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.tool-row{display:flex;gap:9px;flex-wrap:wrap;}
+.tool-chip{
+  width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;position:relative;transition:var(--transition);
+}
+.tool-chip:hover{border-color:var(--accent2);transform:translateY(-3px);}
+.tool-chip img{width:22px;height:22px;object-fit:contain;}
+.tool-chip .tool-fallback{display:none;font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--muted);}
+
+.hero-tagline{font-size:13.5px;line-height:1.65;color:rgba(241,241,243,.55);margin-bottom:20px;}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* -- portrait, absolutely centered, bleeding to the card's bottom edge -- */
+.portrait-glow{
+  position:absolute;z-index:1;left:50%;top:6%;width:46%;height:60%;
+  transform:translateX(-50%);background:var(--accent);filter:blur(95px);opacity:.32;pointer-events:none;
+}
+.portrait-frame{
+  position:absolute;z-index:0;left:50%;top:16%;bottom:0;width:34%;min-width:230px;
+  transform:translateX(-50%);background:transparent;
+  animation:portraitFloat 7s ease-in-out infinite;
+}
+@keyframes portraitFloat{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-8px);}}
+.portrait-frame .ph-label{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:9px;color:rgba(241,241,243,.35);text-align:center;padding:24px;
+  background:radial-gradient(circle at 30% 20%, rgba(87,0,239,.4), transparent 55%),
+             radial-gradient(circle at 75% 85%, rgba(155,107,255,.25), transparent 55%), #14141a;
+  font-size:12.5px;
+  border-radius:22px 22px 0 0;
+}
+.portrait-frame .ph-label svg{opacity:.5;}
+.portrait-frame .ph-label code{font-family:var(--font-mono);font-size:10.5px;background:rgba(255,255,255,.07);padding:3px 7px;border-radius:6px;color:var(--accent2);}
+.portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:1;background:transparent;}
+
+/* ── ABOUT ─────────────────────────────────────────── */
+#about{padding:120px 0 100px;position:relative;z-index:1;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.about-lede{
+  font-family:var(--font-display);font-size:clamp(28px,3.6vw,42px);font-weight:800;
+  line-height:1.12;letter-spacing:-.02em;margin-bottom:22px;color:var(--white);
+}
+.about-text{font-size:15px;line-height:1.75;color:rgba(241,241,243,.68);max-width:480px;margin-bottom:14px;}
+.timeline{margin-top:36px;display:flex;flex-direction:column;}
+.timeline-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);}
+.timeline-item:first-child{padding-top:0;}
+.timeline-item:last-child{border:none;}
+.timeline-dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);flex-shrink:0;margin-top:7px;box-shadow:0 0 12px var(--accent-glow);}
+.timeline-company{font-family:var(--font-display);font-size:15px;font-weight:700;}
+.timeline-role{font-size:12.5px;color:var(--muted);margin-top:1px;}
+.timeline-detail{font-size:12.5px;color:rgba(241,241,243,.55);margin-top:5px;line-height:1.55;}
+
+.logos-card-wrap{margin-bottom:28px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);}
+.logos-card-wrap img{width:100%;}
+.stat-row{display:flex;gap:28px;flex-wrap:wrap;}
+.stat-block{flex:1 1 200px;}
+.stat-num{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1;}
+.stat-num span{color:var(--accent2);}
+.stat-label{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5;max-width:240px;}
+
+/* ── MARQUEE ───────────────────────────────────────── */
+#clients{padding:64px 0;position:relative;z-index:1;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.clients-head{text-align:center;margin-bottom:30px;}
+.clients-head .section-eyebrow{justify-content:center;}
+.clients-head p{font-family:var(--font-display);font-size:clamp(19px,2.4vw,26px);font-weight:700;}
+.marquee-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:scrollLeft 32s linear infinite;}
+@keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.client-chip{
+  font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--muted);
+  padding:11px 22px;border:1px solid var(--border);border-radius:99px;background:var(--surface);
+  white-space:nowrap;
+}
+
+/* ── WORK ──────────────────────────────────────────── */
+#work{padding:120px 0 60px;position:relative;z-index:1;}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:18px;}
+.work-head .lede{font-size:15px;color:rgba(241,241,243,.65);max-width:480px;margin-top:14px;line-height:1.7;}
+
+.jump-bar{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 64px;}
+.jump-pill{
+  font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:99px;
+  border:1.5px solid var(--border);color:var(--muted);transition:var(--transition);
+  display:inline-flex;align-items:center;gap:7px;
+}
+.jump-pill:hover{border-color:var(--accent2);color:var(--white);}
+.jump-pill .dot{width:7px;height:7px;border-radius:50%;}
+
+/* Featured cards */
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px;}
+.feat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;transition:var(--transition);
+}
+.feat-card:hover{border-color:rgba(155,107,255,.4);transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(0,0,0,.6);}
+.feat-media{aspect-ratio:16/10;overflow:hidden;background:var(--surface2);}
+.feat-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+.feat-card:hover .feat-media img{transform:scale(1.04);}
+.feat-body{padding:20px 22px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.feat-title{font-family:var(--font-display);font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px;}
+.feat-sub{font-size:12.5px;color:var(--muted);margin-top:4px;}
+.feat-arrow{
+  width:32px;height:32px;border-radius:50%;background:var(--white);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition);
+}
+.feat-card:hover .feat-arrow{background:var(--accent2);color:var(--white);transform:rotate(45deg);}
+
+/* Category browser */
+.browse-head{margin:88px 0 8px;}
+.browse-note{
+  font-size:13px;color:var(--muted);max-width:680px;line-height:1.7;margin-top:10px;
+  padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+}
+.browse-note a{color:var(--accent2);font-weight:600;}
+.browse-note a:hover{text-decoration:underline;}
+
+.cat-row{margin-top:56px;}
+.cat-row-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+.cat-row-title-wrap{display:flex;flex-direction:column;gap:3px;}
+.cat-row-title{font-family:var(--font-display);font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;}
+.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.cat-row-meta{font-size:12.5px;color:var(--muted);padding-left:20px;}
+.slide-nav-btns{display:flex;gap:8px;}
+.slide-nav-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--border);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;transition:var(--transition);background:var(--surface);
+}
+.slide-nav-btn:hover{border-color:var(--accent2);color:var(--white);background:rgba(155,107,255,.1);}
+
+.slide-track-wrap{overflow:hidden;margin:0 -24px;padding:0 24px;}
+.slide-track{
+  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;
+  cursor:grab;scrollbar-width:thin;
+}
+.slide-track.dragging{cursor:grabbing;scroll-snap-type:none;}
+.slide-card{
+  flex:0 0 248px;height:154px;scroll-snap-align:start;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:var(--transition);text-align:left;position:relative;overflow:hidden;
+}
+.slide-card:hover{border-color:var(--cat-color);transform:translateY(-3px);}
+.slide-num{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.03em;position:relative;z-index:2;}
+.slide-ph{
+  position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;
+  background:var(--cat-color);opacity:.16;filter:blur(2px);
+}
+.slide-caption{font-size:13px;font-weight:600;line-height:1.35;position:relative;z-index:2;}
+.slide-caption small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:3px;}
+/* Real artwork, once dropped into assets/work/<category>/, auto-fills the card */
+.slide-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  opacity:0;transition:opacity .35s;
+}
+.slide-card.has-img{padding:12px 14px;}
+.slide-card.has-img .slide-img{opacity:1;}
+.slide-card.has-img .slide-ph{display:none;}
+.slide-card.has-img::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%);
+}
+.slide-card.has-img .slide-num{color:rgba(255,255,255,.85);}
+.slide-card.has-img .slide-caption{color:#fff;}
+.slide-card.has-img .slide-caption small{color:rgba(255,255,255,.7);}
+.slide-card--link{border-style:dashed;}
+.slide-card--link .slide-caption{color:var(--cat-color);}
+.slide-card--wide{flex:0 0 360px;}
+.slide-card--wide .slide-caption{font-size:12.5px;font-weight:500;color:rgba(241,241,243,.75);line-height:1.55;}
+.link-icon{font-size:18px;}
+
+/* -- card edit affordance -- */
+.card-edit-btn{
+  position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;border-radius:50%;
+  background:rgba(10,10,12,.65);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.15);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(-4px);transition:var(--transition);
+}
+.slide-card:hover .card-edit-btn,.card-edit-btn:focus-visible{opacity:1;transform:translateY(0);}
+.card-edit-btn:hover{background:var(--accent);border-color:var(--accent);}
+
+/* -- add-project trigger in row header -- */
+.add-project-btn{
+  font-size:12.5px;font-weight:600;padding:9px 15px;border-radius:99px;
+  border:1.5px dashed var(--accent2);color:var(--accent2);transition:var(--transition);
+  display:inline-flex;align-items:center;gap:6px;background:rgba(155,107,255,.06);
+}
+.add-project-btn:hover{background:rgba(155,107,255,.14);color:var(--white);border-style:solid;}
+.add-project-btn svg{flex-shrink:0;}
+
+/* ── EDITOR MODAL (add / edit project) ────────────────── */
+.editor-overlay{
+  position:fixed;inset:0;background:rgba(5,5,7,.82);backdrop-filter:blur(6px);
+  z-index:320;display:flex;align-items:center;justify-content:center;padding:24px;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.editor-overlay.open{opacity:1;pointer-events:all;}
+.editor-modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  max-width:440px;width:100%;max-height:88vh;overflow-y:auto;position:relative;
+  transform:translateY(16px) scale(.98);transition:transform .25s var(--ease);padding:26px;
+}
+.editor-overlay.open .editor-modal{transform:translateY(0) scale(1);}
+.editor-close{
+  position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;
+  z-index:2;transition:var(--transition);
+}
+.editor-close:hover{background:rgba(255,255,255,.16);}
+.editor-title{font-family:var(--font-display);font-size:19px;font-weight:800;margin-bottom:18px;padding-right:30px;}
+.editor-field{margin-bottom:16px;}
+.editor-field label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;}
+.editor-photo-drop{
+  position:relative;aspect-ratio:16/10;border-radius:14px;border:1.5px dashed var(--border);
+  background:var(--surface2);overflow:hidden;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:var(--transition);
+}
+.editor-photo-drop:hover{border-color:var(--accent2);}
+.editor-photo-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.editor-photo-drop .drop-hint{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;text-align:center;padding:16px;position:relative;z-index:1;}
+.editor-photo-drop.has-photo .drop-hint{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s;z-index:2;justify-content:center;}
+.editor-photo-drop.has-photo:hover .drop-hint{opacity:1;}
+.editor-field input[type="text"],.editor-field textarea{
+  width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+  padding:12px 14px;font-family:var(--font-body);font-size:13.5px;color:var(--text);resize:vertical;
+  transition:var(--transition);
+}
+.editor-field input[type="text"]:focus,.editor-field textarea:focus{border-color:var(--accent2);outline:none;}
+.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.editor-hint{font-size:11.5px;color:var(--muted);margin-top:20px;line-height:1.6;}
+
+/* ── CTA ───────────────────────────────────────────── */
+#contact{padding:140px 0;position:relative;overflow:hidden;z-index:1;}
+.cta-bg{
+  position:absolute;inset:0;z-index:0;
+  background:radial-gradient(circle at 18% 30%, rgba(87,0,239,.45) 0%, transparent 55%),
+             radial-gradient(circle at 75% 60%, rgba(255,255,255,.06) 0%, transparent 50%),
+             #000;
+}
+.cta-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:48px;flex-wrap:wrap;}
+h2.cta-title{font-family:var(--font-display);font-size:clamp(34px,5.6vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;max-width:560px;}
+.cta-right{max-width:340px;}
+.cta-sub{font-size:15px;color:rgba(241,241,243,.65);margin-bottom:26px;line-height:1.7;}
+
+/* ── FOOTER ────────────────────────────────────────── */
+footer{position:relative;z-index:1;overflow:hidden;background:#000;border-top:1px solid var(--border);}
+.footer-word{
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;color:#fff;
+  font-size:clamp(90px,18vw,220px);line-height:.8;padding:0 24px;
+  background:linear-gradient(180deg,#fff 0%, rgba(255,255,255,.15) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  user-select:none;white-space:nowrap;overflow:hidden;
+}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:28px 24px 36px;border-top:1px solid var(--border);max-width:1240px;margin:0 auto;
+}
+.footer-copy{font-size:13px;color:var(--muted);}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;}
+.footer-links a{font-size:13px;color:var(--muted);transition:var(--transition);}
+.footer-links a:hover{color:var(--accent2);}
+
+/* ── MODAL ─────────────────────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(5,5,7,.82);backdrop-filter:blur(6px);
+  z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  max-width:520px;width:100%;max-height:88vh;overflow-y:auto;position:relative;
+  transform:translateY(16px) scale(.98);transition:transform .25s var(--ease);
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;
+  z-index:2;transition:var(--transition);
+}
+.modal-close:hover{background:rgba(255,255,255,.16);}
+.modal-media{aspect-ratio:16/10;background:var(--surface2);overflow:hidden;border-radius:24px 24px 0 0;}
+.modal-media img{width:100%;height:100%;object-fit:cover;}
+.modal-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.modal-ph::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(4px);opacity:.22;background:var(--cat-color,var(--accent2));}
+.modal-body{padding:28px 28px 30px;}
+.modal-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:99px;margin-bottom:14px;}
+.modal-title{font-family:var(--font-display);font-size:24px;font-weight:800;margin-bottom:6px;}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.modal-desc{font-size:14px;line-height:1.7;color:rgba(241,241,243,.75);margin-bottom:20px;}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ── REVEAL ────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ────────────────────────────────────── */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;}
+  .hero-visual{order:2;}
+  .hero-content{order:1;}
+  .portrait-frame{max-width:300px;margin:0 auto;}
+  .about-grid{grid-template-columns:1fr;gap:48px;}
+  .nav-links{display:none;}
+  .nav-cta-desktop{display:none;}
+  .hamburger{display:flex;}
+  .featured-grid{grid-template-columns:1fr;}
+  .cta-inner{flex-direction:column;align-items:flex-start;}
+}
+@media (max-width:600px){
+  #hero{padding:calc(var(--nav-h) + 24px) 0 64px;}
+  .hero-stats{gap:22px;}
+  .hero-actions .pill-btn{flex:1 1 auto;justify-content:center;}
+  .work-head{flex-direction:column;align-items:flex-start;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;text-align:left;}
+  .slide-card{flex:0 0 210px;height:140px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Farhan Kelana<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="nav-dropdown">
+        <a href="#work">
+          Work / Portfolio
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="dropdown-menu" id="dropdown-menu"></div>
+      </li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:farhankelana18@gmail.com" class="pill-btn nav-cta-desktop" style="padding:10px 20px;font-size:13px;">
+      Let's Talk
+      <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav"></div>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-card reveal">
+      <div class="hero-bg-anim" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="hero-card-pad">
+        <h1 class="hero-name-full">Farhan <span class="accent">Kelana</span></h1>
+
+        <div class="hero-columns">
+          <div class="hero-col-left">
+            <p class="hero-desc">Sr Multimedia Designer, almost 5 years experience in Creative Industry, Digital Agency, Event Organizer, Beauty Brand and Corporate.</p>
+            <div class="timeline" id="timeline"></div>
+          </div>
+
+          <div class="hero-col-right">
+            <p class="hero-alias">aka <span>&ldquo;Gohan&rdquo;</span></p>
+
+            <div class="hero-tools">
+              <span class="hero-tools-label">Tools I design with</span>
+              <div class="tool-row">
+                <span class="tool-chip">
+                  <img src="assets/icons/adobe-cc.png" alt="Adobe Creative Cloud"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                  <span class="tool-fallback">Cc</span>
+                </span>
+                <span class="tool-chip">
+                  <img src="assets/icons/blender.png" alt="Blender"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                  <span class="tool-fallback">Bl</span>
+                </span>
+                <span class="tool-chip">
+                  <img src="assets/icons/davinci-resolve.png" alt="DaVinci Resolve"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                  <span class="tool-fallback">Dv</span>
+                </span>
+                <span class="tool-chip">
+                  <img src="assets/icons/figma.png" alt="Figma"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                  <span class="tool-fallback">Fg</span>
+                </span>
+                <span class="tool-chip">
+                  <img src="assets/icons/notion.png" alt="Notion"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                  <span class="tool-fallback">No</span>
+                </span>
+              </div>
+            </div>
+
+            <p class="hero-tagline">Blending visual and motion with human insight to craft digital experiences that not only look good — but work beautifully.</p>
+
+            <div class="hero-actions">
+              <a href="mailto:farhankelana18@gmail.com" class="pill-btn">
+                Let's Talk
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portrait-glow" aria-hidden="true"></div>
+      <div class="portrait-frame">
+        <div class="ph-label">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zM4 20.5c0-3.6 3.58-6.5 8-6.5s8 2.9 8 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Portrait goes here</span>
+          <code>assets/portrait.png</code>
+        </div>
+        <img src="assets/portrait.png" alt="Portrait of Farhan Kelana"
+          onerror="this.style.display='none';"
+          onload="this.parentElement.querySelector('.ph-label').style.display='none';">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-eyebrow reveal">// About</div>
+        <h2 class="about-lede reveal">Bring Visual to alive and Stand‑out</h2>
+        <p class="about-text reveal">Every design and motion is made with empathy and intention — crafting digital experiences that are not only functional, but immersive.</p>
+        <p class="about-text reveal">I combine aesthetics with strategic storytelling, from brand identity and motion graphics to event visuals and digital creative production. Each project is a dialogue between creativity and purpose.</p>
+      </div>
+
+      <div>
+        <div class="logos-card-wrap reveal">
+          <img src="assets/brand-logos.png" alt="Logos of brands Farhan has worked with: BNI, MSIG, Pertamina Hulu Energi, Pertamina FDC, ISEF, blu by BCA Digital, GoPay, Tokopedia PLAY, VEEV, IQOS, Allofresh, Electrum, LDC, Porsche, LA Zone.ID, Hino Finance, Sharp, GoFood, Xiaomi" />
+        </div>
+        <div class="stat-row reveal">
+          <div class="stat-block">
+            <div class="stat-num"><span>+</span>20 Brands</div>
+            <div class="stat-label">Solutions that help brands stand out and succeed.</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num"><span>+</span>100 Projects</div>
+            <div class="stat-label">Proven experience delivering 100+ successful projects, consistently meeting client goals over the last 5 years.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CLIENTS MARQUEE ════════ -->
+<section id="clients">
+  <div class="clients-head container">
+    <div class="section-eyebrow">Trusted By</div>
+    <p>+20 Brands That Trust the Work</p>
+  </div>
+  <div class="marquee-row">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+</section>
+
+<!-- ════════ WORK ════════ -->
+<section id="work">
+  <div class="container">
+    <div class="work-head reveal">
+      <div>
+        <div class="section-eyebrow">// Selected Work</div>
+        <h2 class="section-title">Design That Works,<br>Projects That Speak</h2>
+        <p class="lede">A curated collection of visual and digital production I've designed — blending usability, aesthetics, and purpose.</p>
+      </div>
+      <a href="#browse" class="pill-btn">
+        See all
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Featured 4 -->
+    <div class="featured-grid">
+      <div class="feat-card reveal" data-feat="0">
+        <div class="feat-media"><img src="assets/work/motion-graphic.png" alt="Motion Graphic work sample: NCO storybook packaging and viral skincare campaign visuals" loading="lazy" /></div>
+        <div class="feat-body">
+          <div>
+            <div class="feat-title">Motion Graphic</div>
+            <div class="feat-sub">Brand · Corporate · Agency</div>
+          </div>
+          <div class="feat-arrow"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="feat-card reveal" data-feat="1">
+        <div class="feat-media"><img src="assets/work/creative-visual.png" alt="Creative Visual work sample: sustainability and innovation report cover design" loading="lazy" /></div>
+        <div class="feat-body">
+          <div>
+            <div class="feat-title">Creative Visual</div>
+            <div class="feat-sub">Digital Agency</div>
+          </div>
+          <div class="feat-arrow"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="feat-card reveal" data-feat="2">
+        <div class="feat-media"><img src="assets/work/visual-event-production.png" alt="Visual Event Production work sample: Bond Voyage brand activation merchandise and key visual" loading="lazy" /></div>
+        <div class="feat-body">
+          <div>
+            <div class="feat-title">Visual Event Production</div>
+            <div class="feat-sub">Event Organizer</div>
+          </div>
+          <div class="feat-arrow"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="feat-card reveal" data-feat="3">
+        <div class="feat-media"><img src="assets/work/digital-production.png" alt="Digital Production work sample: BNI G20 art competition campaign and social media grid" loading="lazy" /></div>
+        <div class="feat-body">
+          <div>
+            <div class="feat-title">Digital Production</div>
+            <div class="feat-sub">Digital Agency · Corporate</div>
+          </div>
+          <div class="feat-arrow"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Browse by category -->
+    <div id="browse" class="browse-head reveal">
+      <div class="section-eyebrow">// Full Portfolio</div>
+      <h2 class="section-title" style="font-size:clamp(26px,3.2vw,38px);">Browse the Deck, Category by Category</h2>
+      <p class="browse-note">
+        This mirrors the structure of the source <a href="https://docs.google.com/presentation/d/1vDhvy9WVp4X75JJbhdrYmbqhLVqYrwiLO0sF6JLoa-Y/edit?usp=sharing" target="_blank" rel="noopener">Google Slides deck</a> (106 slides, 6 categories). Each row below scrolls like a slide filmstrip — drag, scroll, or use the arrows. Slides shown here are styled placeholders standing in for the real exported artwork; swap an image into <code>assets/work/&lt;category&gt;/</code> and the corresponding card will use it. Motion-heavy slides link straight out to the <a href="https://drive.google.com/drive/folders/1QvnAZoA9G0GeuZ-432ST9SbjaLvdGMO4?usp=sharing" target="_blank" rel="noopener">motion reel on Drive</a>.
+      </p>
+    </div>
+
+    <div class="jump-bar reveal" id="jump-bar"></div>
+
+    <div id="cat-rows"></div>
+  </div>
+</section>
+
+<!-- ════════ CTA ════════ -->
+<section id="contact">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <h2 class="cta-title reveal">Let's Create<br>Something Meaningful</h2>
+      <div class="cta-right reveal">
+        <p class="cta-sub">Have a project in mind or just want to connect? I'm always open to new ideas, collaborations, or a good design chat.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="mailto:farhankelana18@gmail.com" class="pill-btn">Let's Talk</a>
+          <a href="tel:+6287887680437" class="pill-btn outline">+62 878‑8768‑0437</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="footer-word">Gohan</div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Farhan Kelana — All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:farhankelana18@gmail.com">farhankelana18@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════ MODAL ════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ════════ PROJECT EDITOR (add / edit) ════════ -->
+<div class="editor-overlay" id="editor-overlay">
+  <div class="editor-modal" id="editor-modal">
+    <button class="editor-close" id="editor-close-btn" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="editor-title" id="editor-title">Add Project Photo</div>
+    <div class="editor-field">
+      <label for="editor-photo-input">Photo</label>
+      <label class="editor-photo-drop" id="editor-photo-drop">
+        <span class="drop-hint">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 16.5V6.5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span id="editor-photo-hint">Click to upload a photo</span>
+        </span>
+        <img id="editor-photo-preview" alt="" style="display:none;">
+        <input type="file" accept="image/*" id="editor-photo-input" hidden>
+      </label>
+    </div>
+    <div class="editor-field">
+      <label for="editor-caption-input">Caption / Text</label>
+      <textarea id="editor-caption-input" rows="3" placeholder="Describe this project…"></textarea>
+    </div>
+    <div class="editor-actions">
+      <button class="pill-btn" id="editor-save-btn" type="button">Save</button>
+      <button class="pill-btn ghost" id="editor-cancel-btn" type="button">Cancel</button>
+    </div>
+    <p class="editor-hint">Photos are stored in-memory for this browser session (this is a static page — nothing is uploaded anywhere). Once real files are added under <code>assets/work/&lt;category&gt;/</code>, this content is easy to swap for the permanent versions.</p>
+  </div>
+</div>
+
+<script>
+/* ════════════════ DATA ════════════════ */
+const DECK_URL = "https://docs.google.com/presentation/d/1vDhvy9WVp4X75JJbhdrYmbqhLVqYrwiLO0sF6JLoa-Y/edit?usp=sharing";
+const DRIVE_URL = "https://drive.google.com/drive/folders/1QvnAZoA9G0GeuZ-432ST9SbjaLvdGMO4?usp=sharing";
+
+const FEATURED = [
+  { title:"Motion Graphic", sub:"Brand · Corporate · Agency", img:"assets/work/motion-graphic.png",
+    desc:"A blend of brand storytelling pieces — from the N'CO \"Once Upon a Scent\" storybook-style packaging concept to a viral skincare collagen-range campaign visual, produced for brand and agency clients." },
+  { title:"Creative Visual", sub:"Digital Agency", img:"assets/work/creative-visual.png",
+    desc:"Sustainability and innovation report covers built for corporate / upstream-energy clients — combining isometric illustration with photography to make technical reporting visually compelling." },
+  { title:"Visual Event Production", sub:"Event Organizer", img:"assets/work/visual-event-production.png",
+    desc:"Full visual production for the \"Bond Voyage\" Tiket.com Travel Creators Incubator activation — key visual, merchandise (tote bags, luggage tags), and on-site collateral." },
+  { title:"Digital Production", sub:"Digital Agency · Corporate", img:"assets/work/digital-production.png",
+    desc:"Corporate digital campaign work for BNI / BUMN, including the \"Your Art, Your Story\" G20 art competition key visual and a full social media content grid." }
+];
+
+const CATS = [
+  { id:"visual-design", name:"Visual Design &amp; Production", sub:"Brand · Corporate · Agency",
+    color:"#7dd3fc", start:4, end:19,
+    captions:{4:"Book Cover",5:"Book Cover",6:"Kalender Design",10:"Key Visual",11:"Key Visual",12:"Key Visual",13:"Key Visual"} },
+  { id:"presentation-design", name:"Presentation Design / Beautify", sub:"Decks · Pitch Materials",
+    color:"#86efac", start:21, end:29, captions:{} },
+  { id:"events-production", name:"Events Production", sub:"Event Organizer · Brand Activation",
+    color:"#fbbf24", start:31, end:64,
+    captions:{
+      35:"Custom Vespa", 36:"Invitation Card · QR Playlist · Mocktail Recipe · Aromatic Card",
+      37:"Landing Page · Guest Info · Auto-Generated QR System", 38:"Custom Vespa · Menu · Lighted Coaster",
+      47:"3D Map · Isometric Illustration", 51:"Instagram Reels — Video Documentation",
+      52:"Key Visual", 56:"GoPay × @koinan.id Collaboration"
+    },
+    wide:{56:true}, drive:{64:true} },
+  { id:"digital-production", name:"Digital Design Production", sub:"Digital Agency · Corporate",
+    color:"#fb7185", start:72, end:80,
+    captions:{72:"Instagram Filter — Design Concept",73:"Instagram Filter — Design Production",74:"Instagram Filter — Design Production",75:"Social Media Design"} },
+  { id:"motion-design", name:"Motion Design", sub:"Animated Graphics · Motion Identity",
+    color:"#c4b5fd", start:82, end:103, captions:{}, drive:{100:true} },
+  { id:"social-video", name:"Social Media Content &amp; Video Editing", sub:"Reels · Campaign Edits",
+    color:"#5eead4", start:105, end:106, captions:{} }
+];
+
+const GOPAY_TEXT = "Berkolaborasi dengan @koinan.id, GoPay membantu program pemerintah untuk mendorong transaksi non-tunai dengan cara \u201cTukar Koinan Jadi Saldo GoPay\u201d.";
+
+const TIMELINE = [
+  { company:"Eka Jaya Group", role:"Sr. Multimedia Designer", detail:"Motion Designer for 4 brands (Hanasui, NCO, Fyne and Eomma) and Designer for Corporate Business Group (EJI, BAK and IEG)." },
+  { company:"PK Entertainment Group", role:"Sr. Multimedia Designer", detail:"Multimedia Designer for Event Production." },
+  { company:"Yong Kurniawan Consulting / Agency", role:"Jr. Multimedia Designer", detail:"Multimedia Designer for Event Production." },
+  { company:"Optify | Pipixel App | Anala Indonesia", role:"Freelance Graphic Designer", detail:"Create Key Visual, Final Retouch, Instagram Content — work for multiple clients and brands." }
+];
+
+const BRANDS = ["BNI","MSIG","Pertamina Hulu Energi","Pertamina FDC","ISEF","blu by BCA Digital","GoPay","Tokopedia PLAY","VEEV","IQOS","Allofresh","Electrum","LDC","Porsche","LA Zone.ID","Hino Finance","SHARP","GoFood","Xiaomi"];
+
+/* ════════════════ RENDER: TIMELINE ════════════════ */
+document.getElementById('timeline').innerHTML = TIMELINE.map(t => `
+  <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div>
+      <div class="timeline-company">${t.company}</div>
+      <div class="timeline-role">${t.role}</div>
+      <div class="timeline-detail">${t.detail}</div>
+    </div>
+  </div>
+`).join('');
+
+/* ════════════════ RENDER: MARQUEE ════════════════ */
+const marqueeBrands = [...BRANDS, ...BRANDS];
+document.getElementById('marquee').innerHTML = marqueeBrands.map(b => `<span class="client-chip">${b}</span>`).join('');
+
+/* ════════════════ RENDER: NAV DROPDOWN + MOBILE NAV ════════════════ */
+document.getElementById('dropdown-menu').innerHTML = CATS.map(c => `
+  <a href="#cat-${c.id}"><span class="dot" style="background:${c.color}"></span>${c.name}</a>
+`).join('');
+
+document.getElementById('mobile-nav').innerHTML = `
+  <a href="#hero" data-close>Home</a>
+  <a href="#about" data-close>About</a>
+  <span class="m-label">Work Categories</span>
+  ${CATS.map(c => `<a href="#cat-${c.id}" data-close>${c.name}</a>`).join('')}
+  <a href="#clients" data-close>Clients</a>
+  <a href="#contact" data-close>Contact</a>
+`;
+
+/* ════════════════ RENDER: JUMP BAR ════════════════ */
+document.getElementById('jump-bar').innerHTML = CATS.map(c => `
+  <a class="jump-pill" href="#cat-${c.id}"><span class="dot" style="background:${c.color}"></span>${c.name}</a>
+`).join('');
+
+/* ════════════════ RENDER: CATEGORY ROWS ════════════════ */
+// Predictable path every placeholder looks for. Drop a correctly-named file
+// here and the card upgrades itself automatically — no code changes needed.
+function slideImgPath(catId, n){
+  return `assets/work/${catId}/slide-${String(n).padStart(2,'0')}.png`;
+}
+// Inline handlers fire on the actual <img> element as soon as the browser
+// resolves it (works fine on HTML inserted via innerHTML).
+const IMG_TAG = (cat, n) => `<img class="slide-img" src="${slideImgPath(cat.id,n)}" alt=""
+  onload="this.closest('.slide-card').classList.add('has-img')"
+  onerror="this.remove()" />`;
+
+function buildCard(cat, n){
+  const isDrive = cat.drive && cat.drive[n];
+  const isWide = cat.wide && cat.wide[n];
+  const caption = cat.captions[n];
+  const numStr = String(n).padStart(2,'0');
+
+  if (isDrive){
+    return `
+      <a class="slide-card slide-card--link" style="--cat-color:${cat.color}" href="${DRIVE_URL}" target="_blank" rel="noopener">
+        <span class="slide-num">${numStr} / 106</span>
+        <span class="slide-ph"></span>
+        <span class="slide-caption"><span class="link-icon">&#8599;</span> Watch Motion Reel<small>Opens Google Drive folder</small></span>
+      </a>`;
+  }
+  if (isWide){
+    return `
+      <button class="slide-card slide-card--wide" style="--cat-color:${cat.color}" type="button"
+        data-cat="${cat.id}" data-num="${n}" data-caption="${caption || ''}" data-wide="1">
+        <span class="card-edit-btn" data-edit-card="1" role="button" aria-label="Edit this project" tabindex="0">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M11.3 2.3a1.5 1.5 0 0 1 2.1 2.1L5 12.8l-2.8.7.7-2.8 8.4-8.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        ${IMG_TAG(cat, n)}
+        <span class="slide-num">${numStr} / 106</span>
+        <span class="slide-ph"></span>
+        <span class="slide-caption">${GOPAY_TEXT}</span>
+      </button>`;
+  }
+  return `
+    <button class="slide-card" style="--cat-color:${cat.color}" type="button"
+      data-cat="${cat.id}" data-num="${n}" data-caption="${caption || ''}">
+      <span class="card-edit-btn" data-edit-card="1" role="button" aria-label="Edit this project" tabindex="0">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M11.3 2.3a1.5 1.5 0 0 1 2.1 2.1L5 12.8l-2.8.7.7-2.8 8.4-8.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </span>
+      ${IMG_TAG(cat, n)}
+      <span class="slide-num">${numStr} / 106</span>
+      <span class="slide-ph"></span>
+      <span class="slide-caption">${caption ? caption : 'Visual Slide'}${caption ? '' : `<small>Slide ${numStr}</small>`}</span>
+    </button>`;
+}
+
+const rowsHTML = CATS.map(cat => {
+  let cards = '';
+  for (let n = cat.start; n <= cat.end; n++) cards += buildCard(cat, n);
+  const count = cat.end - cat.start + 1;
+  return `
+    <div class="cat-row reveal" id="cat-${cat.id}">
+      <div class="cat-row-head">
+        <div class="cat-row-title-wrap">
+          <div class="cat-row-title"><span class="cat-dot" style="background:${cat.color}"></span>${cat.name}</div>
+          <div class="cat-row-meta">${cat.sub} · ${count} slides</div>
+        </div>
+        <div class="slide-nav-btns">
+          <button class="add-project-btn" type="button" data-add-cat="${cat.id}">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Add Project
+          </button>
+          <button class="slide-nav-btn" data-dir="-1" data-target="track-${cat.id}" aria-label="Scroll left">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="slide-nav-btn" data-dir="1" data-target="track-${cat.id}" aria-label="Scroll right">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="slide-track-wrap">
+        <div class="slide-track" id="track-${cat.id}">${cards}</div>
+      </div>
+    </div>`;
+}).join('');
+
+document.getElementById('cat-rows').innerHTML = rowsHTML;
+
+/* ════════════════ SLIDER: arrow buttons ════════════════ */
+document.querySelectorAll('.slide-nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const track = document.getElementById(btn.dataset.target);
+    track.scrollBy({ left: Number(btn.dataset.dir) * 280, behavior: 'smooth' });
+  });
+});
+
+/* ════════════════ SLIDER: drag-to-scroll ════════════════ */
+document.querySelectorAll('.slide-track').forEach(track => {
+  let isDown = false, startX, startScroll, moved;
+  track.addEventListener('mousedown', e => {
+    isDown = true; moved = false; track.classList.add('dragging');
+    startX = e.pageX; startScroll = track.scrollLeft;
+  });
+  window.addEventListener('mouseup', () => { isDown = false; track.classList.remove('dragging'); });
+  window.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    const dx = e.pageX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    track.scrollLeft = startScroll - dx;
+  });
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+});
+
+/* ════════════════ MODAL ════════════════ */
+const overlay = document.getElementById('modal-overlay');
+const modalMedia = document.getElementById('modal-media');
+const modalBody = document.getElementById('modal-body');
+
+function openModal({ kind, title, sub, desc, color, img, ctaHref, ctaLabel }){
+  modalMedia.innerHTML = img
+    ? `<img src="${img}" alt="${title}" />`
+    : `<div class="modal-ph" style="--cat-color:${color || 'var(--accent2)'}"></div>`;
+
+  modalBody.innerHTML = `
+    <span class="modal-tag" style="background:${color ? color+'26' : 'rgba(155,107,255,.15)'};color:${color || 'var(--accent2)'};">${kind}</span>
+    <div class="modal-title">${title}</div>
+    <div class="modal-sub">${sub}</div>
+    <p class="modal-desc">${desc}</p>
+    <div class="modal-actions">
+      <a href="${ctaHref}" target="_blank" rel="noopener" class="pill-btn outline" style="font-size:13px;">${ctaLabel}</a>
+      <a href="mailto:farhankelana18@gmail.com" class="pill-btn" style="font-size:13px;">Ask Farhan About This</a>
+    </div>
+  `;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* Featured card clicks */
+document.querySelectorAll('.feat-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const f = FEATURED[Number(card.dataset.feat)];
+    openModal({
+      kind: 'Selected Work', title: f.title, sub: f.sub, desc: f.desc, img: f.img,
+      ctaHref: DECK_URL, ctaLabel: 'Open Full Deck'
+    });
+  });
+});
+
+/* ════════════════ PROJECT EDITOR (add / edit) ════════════════ */
+const editorOverlay = document.getElementById('editor-overlay');
+const editorTitle = document.getElementById('editor-title');
+const editorPhotoDrop = document.getElementById('editor-photo-drop');
+const editorPhotoInput = document.getElementById('editor-photo-input');
+const editorPhotoPreview = document.getElementById('editor-photo-preview');
+const editorPhotoHint = document.getElementById('editor-photo-hint');
+const editorCaptionInput = document.getElementById('editor-caption-input');
+const editorSaveBtn = document.getElementById('editor-save-btn');
+const editorCancelBtn = document.getElementById('editor-cancel-btn');
+
+let editorState = { mode: null, catId: null, card: null, photoDataUrl: null };
+const catCustomCounts = {};
+
+function resetEditorForm(){
+  editorPhotoPreview.src = '';
+  editorPhotoPreview.style.display = 'none';
+  editorPhotoDrop.classList.remove('has-photo');
+  editorPhotoHint.textContent = 'Click to upload a photo';
+  editorCaptionInput.value = '';
+  editorState.photoDataUrl = null;
+}
+
+function openEditor(mode, { catId, card } = {}){
+  editorState = { mode, catId: catId || null, card: card || null, photoDataUrl: null };
+  resetEditorForm();
+
+  if (mode === 'add'){
+    editorTitle.textContent = 'Add Project Photo';
+    editorSaveBtn.textContent = 'Add Project';
+  } else {
+    editorTitle.textContent = 'Edit Project';
+    editorSaveBtn.textContent = 'Save Changes';
+    const existingImg = card.querySelector('.slide-img');
+    const existingCaption = card.querySelector('.slide-caption');
+    if (existingImg && card.classList.contains('has-img')){
+      editorPhotoPreview.src = existingImg.src;
+      editorPhotoPreview.style.display = 'block';
+      editorPhotoDrop.classList.add('has-photo');
+      editorPhotoHint.textContent = 'Click to replace photo';
+    }
+    if (existingCaption){
+      editorCaptionInput.value = card.dataset.caption || existingCaption.textContent.trim();
+    }
+  }
+
+  editorOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeEditor(){
+  editorOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+editorCancelBtn.addEventListener('click', closeEditor);
+document.getElementById('editor-close-btn').addEventListener('click', closeEditor);
+editorOverlay.addEventListener('click', e => { if (e.target === editorOverlay) closeEditor(); });
+
+editorPhotoInput.addEventListener('change', () => {
+  const file = editorPhotoInput.files && editorPhotoInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    editorState.photoDataUrl = ev.target.result;
+    editorPhotoPreview.src = ev.target.result;
+    editorPhotoPreview.style.display = 'block';
+    editorPhotoDrop.classList.add('has-photo');
+    editorPhotoHint.textContent = 'Click to replace photo';
+  };
+  reader.readAsDataURL(file);
+});
+
+editorSaveBtn.addEventListener('click', () => {
+  const caption = editorCaptionInput.value.trim();
+
+  if (editorState.mode === 'edit'){
+    const card = editorState.card;
+    if (caption){
+      card.dataset.caption = caption;
+      const capEl = card.querySelector('.slide-caption');
+      if (capEl) capEl.innerHTML = caption;
+    }
+    if (editorState.photoDataUrl){
+      let img = card.querySelector('.slide-img');
+      if (!img){
+        img = document.createElement('img');
+        img.className = 'slide-img';
+        card.prepend(img);
+      }
+      img.src = editorState.photoDataUrl;
+      card.classList.add('has-img');
+    }
+  }
+
+  if (editorState.mode === 'add'){
+    const catId = editorState.catId;
+    const track = document.getElementById(`track-${catId}`);
+    const row = document.getElementById(`cat-${catId}`);
+    if (track){
+      catCustomCounts[catId] = (catCustomCounts[catId] || 0) + 1;
+      const cat = CATS.find(c => c.id === catId);
+      const label = caption || 'New Project';
+      const card = document.createElement('button');
+      card.className = 'slide-card' + (editorState.photoDataUrl ? ' has-img' : '');
+      card.type = 'button';
+      card.style.setProperty('--cat-color', cat ? cat.color : 'var(--accent2)');
+      card.dataset.custom = '1';
+      card.dataset.caption = label;
+      card.innerHTML = `
+        <span class="card-edit-btn" data-edit-card="1" role="button" aria-label="Edit this project" tabindex="0">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M11.3 2.3a1.5 1.5 0 0 1 2.1 2.1L5 12.8l-2.8.7.7-2.8 8.4-8.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        ${editorState.photoDataUrl ? `<img class="slide-img" src="${editorState.photoDataUrl}" alt="" />` : ''}
+        <span class="slide-num">NEW</span>
+        <span class="slide-ph"></span>
+        <span class="slide-caption">${label}</span>`;
+      track.appendChild(card);
+      const metaEl = row && row.querySelector('.cat-row-meta');
+      if (metaEl && cat){
+        const total = (cat.end - cat.start + 1) + catCustomCounts[catId];
+        metaEl.textContent = `${cat.sub} · ${total} slides`;
+      }
+    }
+  }
+
+  closeEditor();
+});
+
+document.getElementById('cat-rows').addEventListener('keydown', e => {
+  const editBtn = e.target.closest('.card-edit-btn');
+  if (editBtn && (e.key === 'Enter' || e.key === ' ')){
+    e.preventDefault();
+    editBtn.click();
+  }
+});
+
+/* Delegated: add-project buttons + per-card edit buttons */
+document.getElementById('cat-rows').addEventListener('click', e => {
+  const addBtn = e.target.closest('.add-project-btn');
+  if (addBtn){
+    openEditor('add', { catId: addBtn.dataset.addCat });
+    return;
+  }
+  const editBtn = e.target.closest('.card-edit-btn');
+  if (editBtn){
+    e.preventDefault();
+    e.stopPropagation();
+    openEditor('edit', { card: editBtn.closest('.slide-card') });
+    return;
+  }
+});
+
+/* Category slide-card clicks (delegated) */
+document.getElementById('cat-rows').addEventListener('click', e => {
+  if (e.target.closest('.add-project-btn') || e.target.closest('.card-edit-btn')) return;
+  const card = e.target.closest('.slide-card:not(.slide-card--link)');
+  if (!card) return;
+
+  if (card.dataset.custom){
+    const img = card.querySelector('.slide-img');
+    openModal({
+      kind: 'Custom Addition', color: 'var(--accent2)',
+      title: card.dataset.caption || 'New Project',
+      sub: 'Added directly in the browser for this session',
+      img: img ? img.src : null,
+      desc: 'This project was added through the "Add Project" panel. Save the photo into the project folder to make it permanent.',
+      ctaHref: DECK_URL, ctaLabel: 'Open Full Deck'
+    });
+    return;
+  }
+
+  const cat = CATS.find(c => c.id === card.dataset.cat);
+  const n = card.dataset.num;
+  const caption = card.dataset.caption;
+  const isWide = card.dataset.wide;
+  const realImg = card.classList.contains('has-img') ? slideImgPath(cat.id, n) : null;
+  openModal({
+    kind: cat.name.replace('&amp;','&'), color: cat.color,
+    title: isWide ? 'GoPay × @koinan.id' : (caption || `${cat.name.replace('&amp;','&')} — Slide ${n}`),
+    sub: `Slide ${String(n).padStart(2,'0')} of 106 in the source deck`,
+    img: realImg,
+    desc: isWide
+      ? GOPAY_TEXT + ' Documented as an Instagram Reels case study within the Events Production section.'
+      : (realImg
+          ? `Exported artwork from slide ${n} of the presentation.`
+          : `This card stands in for the real exported artwork from slide ${n} of the presentation. Drop an image into <code>assets/work/${cat.id}/</code> named <code>slide-${String(n).padStart(2,'0')}.png</code> and it will render here automatically.`),
+    ctaHref: DECK_URL, ctaLabel: 'View Slide in Deck'
+  });
+});
+
+/* ════════════════ HAMBURGER ════════════════ */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+mobileNav.addEventListener('click', e => {
+  if (e.target.closest('a')) { hamburger.classList.remove('open'); mobileNav.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
+});
+
+/* ════════════════ NAV BG ON SCROLL ════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').style.background = window.scrollY > 20 ? 'rgba(10,10,12,.95)' : 'rgba(10,10,12,.82)';
+});
+
+/* ════════════════ SCROLL REVEAL ════════════════ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
